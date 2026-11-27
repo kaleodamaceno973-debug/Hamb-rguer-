@@ -1,6 +1,6 @@
 {
-  "name": "Take a buey - Hamburguesería",
-  "description": "Hamburguesería artesanal de smash burgers en Malasaña, Madrid. Vaca gallega madurada, brioche de obrador y pedidos por WhatsApp.",
+  "name": "Take a buey Bilbao · Propuesta de Rediseño",
+  "description": "Propuesta de rediseño para Take a buey (Plaza Circular 2, Bilbao). Hamburguesas bueynísimas con carne Amaren 30% buey + 70% vaca.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

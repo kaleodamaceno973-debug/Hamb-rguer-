@@ -1,0 +1,6 @@
+{
+  "name": "Take a buey - Hamburguesería",
+  "description": "Hamburguesería artesanal de smash burgers en Malasaña, Madrid. Vaca gallega madurada, brioche de obrador y pedidos por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

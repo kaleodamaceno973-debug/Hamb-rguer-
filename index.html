@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Take a buey - Hamburguesería artesanal en Malasaña, Madrid</title>
+    <meta
+      name="description"
+      content="Smash burgers de vaca gallega madurada 45 días, brioche de obrador y patatas caseras en Malasaña, Madrid. Pide online por WhatsApp para recoger o a domicilio."
+    />
+    <meta property="og:title" content="Take a buey - Hamburguesería artesanal en Madrid" />
+    <meta
+      property="og:description"
+      content="Smash de verdad. Sin atajos. Vaca gallega madurada a la chapa en Calle de Manuela Malasaña, 24."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#141010" />
+    <style>
+      /* Critical inline failsafe: ensures loader never stays stuck if JS fails */
+      #page-loader {
+        transition: opacity 0.35s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-[#141010] text-[#f4ebdd] antialiased selection:bg-[#e8541e] selection:text-[#141010]">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#f2b33d] focus:text-[#141010] focus:font-bold focus:rounded-lg"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <!-- 1. LOADER -->
+    <div
+      id="page-loader"
+      role="status"
+      aria-label="Cargando Take a buey"
+      class="fixed inset-0 z-50 bg-[#141010] flex flex-col items-center justify-center p-6"
+    >
+      <svg
+        width="84"
+        height="84"
+        viewBox="0 0 84 84"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        class="mb-4"
+      >
+        <!-- Bottom bun -->
+        <rect
+          data-loader-layer
+          x="16"
+          y="60"
+          width="52"
+          height="11"
+          rx="5"
+          fill="#d78738"
+          style="opacity: 0; transform: translateY(-10px); transition: all 0.25s ease"
+        />
+        <!-- Patty -->
+        <rect
+          data-loader-layer
+          x="12"
+          y="49"
+          width="60"
+          height="9"
+          rx="4"
+          fill="#5a2b1a"
+          style="opacity: 0; transform: translateY(-12px); transition: all 0.25s ease"
+        />
+        <!-- Cheddar -->
+        <path
+          data-loader-layer
+          d="M14 45 H70 L66 52 L54 48 L42 54 L30 48 L18 51 Z"
+          fill="#f2b33d"
+          style="opacity: 0; transform: translateY(-14px); transition: all 0.25s ease"
+        />
+        <!-- Lettuce & Sauce -->
+        <path
+          data-loader-layer
+          d="M13 39 Q22 35 31 39 T49 39 T67 39 Q71 41 69 43 H15 Q12 41 13 39 Z"
+          fill="#5ca338"
+          style="opacity: 0; transform: translateY(-16px); transition: all 0.25s ease"
+        />
+        <!-- Top bun -->
+        <path
+          data-loader-layer
+          d="M16 35 C16 20 68 20 68 35 Z"
+          fill="#e29443"
+          style="opacity: 0; transform: translateY(-18px); transition: all 0.25s ease"
+        />
+      </svg>
+      <p class="font-display text-2xl font-bold uppercase tracking-wider text-[#f4ebdd]">
+        Take a buey
+      </p>
+      <div class="w-44 h-1 bg-[#271f1d] rounded-full overflow-hidden mt-3">
+        <div
+          id="loader-progress-bar"
+          class="h-full bg-[#e8541e] origin-left transition-transform duration-200"
+          style="transform: scaleX(0.1)"
+        ></div>
+      </div>
+      <span id="loader-percent" class="text-xs text-[#b7aaa0] tabular-nums mt-2">10%</span>
+    </div>
+    <script>
+      // Failsafe if module script takes too long or fails
+      setTimeout(function () {
+        var el = document.getElementById('page-loader');
+        if (el && !window.__TAKEABUEY_BOOT__) {
+          el.style.display = 'none';
+        }
+      }, 3600);
+    </script>
+
+    <!-- Paper grain overlay -->
+    <div class="grain-overlay fixed inset-0 pointer-events-none z-40 opacity-[0.045]" aria-hidden="true"></div>
+
+    <!-- TOP BAR CONTRACT: 3 zones separated by gap-8 -->
+    <header class="sticky top-0 z-30 bg-[#141010]/95 border-b border-[#f4ebdd]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <!-- Zone 1: Brand wordmark -->
+        <a
+          href="#inicio"
+          class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#f4ebdd] whitespace-nowrap shrink-0"
+        >
+          TAKE A BUEY
+        </a>
+
+        <!-- Zone 2: 5 single-line nav links -->
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#d4c8bc]">
+          <a href="#carta" class="hover:text-[#f2b33d] transition-colors whitespace-nowrap shrink-0">Carta</a>
+          <a href="#monta-burger" class="hover:text-[#f2b33d] transition-colors whitespace-nowrap shrink-0">Monta tu burger</a>
+          <a href="#historia" class="hover:text-[#f2b33d] transition-colors whitespace-nowrap shrink-0">Historia</a>
+          <a href="#opiniones" class="hover:text-[#f2b33d] transition-colors whitespace-nowrap shrink-0">Opiniones</a>
+          <a href="#encuentranos" class="hover:text-[#f2b33d] transition-colors whitespace-nowrap shrink-0">Encuéntranos</a>
+        </nav>
+
+        <!-- Zone 3: Primary action + mobile menu toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="header-cart-btn"
+            class="touch-target px-4 py-2 rounded-lg bg-[#e8541e] text-[#141010] text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#f2b33d] transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+          >
+            Pedido (<span data-cart-count>0</span>)
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-open"
+            aria-label="Abrir menú de navegación"
+            class="lg:hidden touch-target flex items-center justify-center rounded-lg border border-[#f4ebdd]/15 text-[#f4ebdd] cursor-pointer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- 2. HERO 3D -->
+      <section id="inicio" class="relative min-h-[calc(100dvh-64px)] flex items-center py-6 sm:py-14 overflow-hidden">
+        <!-- Warm griddle glow behind 3D stage -->
+        <div
+          class="pointer-events-none absolute -bottom-32 right-0 w-[680px] h-[680px] rounded-full opacity-25"
+          style="background: radial-gradient(circle, #e8541e 0%, rgba(20, 16, 16, 0) 68%)"
+          aria-hidden="true"
+        ></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-4 sm:space-y-6 relative z-10">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f2b33d] font-semibold">
+              <span class="whitespace-nowrap">Hamburguesería Artesanal</span>
+              <span aria-hidden="true">·</span>
+              <span class="whitespace-nowrap">Malasaña, Madrid</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl xl:text-[5.25rem] font-extrabold uppercase leading-[0.94] tracking-tight text-[#f4ebdd] text-balance">
+              <span class="block overflow-hidden"><span data-hero-line class="block">Smash de verdad.</span></span>
+              <span class="block overflow-hidden"><span data-hero-line class="block text-[#e8541e]">Sin atajos.</span></span>
+            </h1>
+
+            <p class="text-sm sm:text-lg text-[#d4c8bc] max-w-xl leading-relaxed">
+              Vaca gallega madurada 45 días aplastada al momento sobre plancha de hierro a 260 °C. Bordes de encaje crujiente, cheddar inglés fundido y pan brioche de obrador.
+              <span class="font-hand text-xl sm:text-2xl text-[#f2b33d] ml-1 inline-block">Take a buey, take it away.</span>
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+              <a
+                href="#carta"
+                class="touch-target inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-[#e8541e] text-[#141010] font-display text-xl font-bold uppercase tracking-wide hover:bg-[#f2b33d] transition-colors whitespace-nowrap"
+              >
+                Pide ahora
+              </a>
+              <a
+                href="#monta-burger"
+                class="touch-target inline-flex items-center justify-center px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-[#f4ebdd]/25 text-[#f4ebdd] font-semibold text-sm hover:border-[#f2b33d] transition-colors whitespace-nowrap"
+              >
+                Ver cómo se monta
+              </a>
+            </div>
+
+            <div class="pt-2 sm:pt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#b7aaa0]">
+              <span>C/ Manuela Malasaña, 24</span>
+              <span aria-hidden="true">·</span>
+              <span>Recogida en 15 min o envío en Madrid</span>
+              <span aria-hidden="true">·</span>
+              <span>Bizum, tarjeta o efectivo</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <!-- Rotating Stamp Seal -->
+            <div
+              class="hidden sm:flex absolute -top-2 right-2 z-20 w-28 h-28 items-center justify-center pointer-events-none"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 120 120" class="w-full h-full seal-rotate text-[#f2b33d]">
+                <defs>
+                  <path id="seal-circle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+                <text font-size="10.2" font-weight="700" letter-spacing="2.2" fill="currentColor">
+                  <textPath href="#seal-circle">100% VACA MADURADA · MADRID · </textPath>
+                </text>
+              </svg>
+              <span class="absolute font-display text-xs font-bold uppercase text-[#f4ebdd]">45 DÍAS</span>
+            </div>
+
+            <!-- 3D Hero Stage -->
+            <div class="relative w-full aspect-[4/3] max-h-[260px] sm:max-h-[540px] rounded-2xl">
+              <div id="hero-canvas-host" class="w-full h-full cursor-grab active:cursor-grabbing" aria-label="Hamburguesa smash en 3D interactivo"></div>
+              <div id="hero-fallback-wrap" class="hidden w-full h-full rounded-2xl overflow-hidden border border-[#f4ebdd]/10">
+                <img
+                  src="/src/assets/images/hero_smash_fallback_1795781459262.jpg"
+                  alt="Doble smash burger artesanal de Take a buey con cheddar fundido y brioche de sésamo"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MARQUEE DOUBLE CROSSED -->
+      <section id="marquee-band" aria-hidden="true" class="relative py-6 border-y border-[#f4ebdd]/10 bg-[#1d1716] overflow-hidden">
+        <div class="rotate-[-1.2deg] bg-[#e8541e] text-[#141010] py-2.5 mb-2">
+          <div id="marquee-track-a" class="marquee-track font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wider">
+            <span class="px-6">VACA GALLEGA MADURADA 45 DÍAS · BRIOCHE DE OBRADOR · CHEDDAR INGLÉS CURADO · TAKE A BUEY, TAKE IT AWAY · MALASAÑA MADRID ·</span>
+            <span class="px-6">VACA GALLEGA MADURADA 45 DÍAS · BRIOCHE DE OBRADOR · CHEDDAR INGLÉS CURADO · TAKE A BUEY, TAKE IT AWAY · MALASAÑA MADRID ·</span>
+          </div>
+        </div>
+        <div class="rotate-[1deg] bg-[#f4ebdd] text-[#141010] py-2">
+          <div id="marquee-track-b" class="marquee-track font-display text-xl sm:text-2xl font-bold uppercase tracking-wider">
+            <span class="px-6">PLANCHA A 260 °C · BORDES CRUJIENTES DE ENCAJE · PATATAS AGRIAS DOBLE FRITURA · SALSAS DE LA CASA · PEDIDOS POR WHATSAPP ·</span>
+            <span class="px-6">PLANCHA A 260 °C · BORDES CRUJIENTES DE ENCAJE · PATATAS AGRIAS DOBLE FRITURA · SALSAS DE LA CASA · PEDIDOS POR WHATSAPP ·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DESTAQUES -->
+      <section id="destacados" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="font-hand text-2xl text-[#f2b33d]">Las más pedidas en Malasaña</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">
+                Estrellas de la chapa
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="featured-prev"
+                aria-label="Desplazar destacados a la izquierda"
+                class="touch-target w-11 h-11 rounded-lg border border-[#f4ebdd]/20 text-[#f4ebdd] hover:border-[#f2b33d] flex items-center justify-center cursor-pointer"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                id="featured-next"
+                aria-label="Desplazar destacados a la derecha"
+                class="touch-target w-11 h-11 rounded-lg border border-[#f4ebdd]/20 text-[#f4ebdd] hover:border-[#f2b33d] flex items-center justify-center cursor-pointer"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="featured-track"
+            class="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
+            tabindex="0"
+            aria-label="Carrusel de hamburguesas destacadas"
+          ></div>
+        </div>
+      </section>
+
+      <!-- 5. MONTA TU BURGER (PINNED SCROLL 3D) -->
+      <section id="monta-burger" class="relative min-h-[100dvh] bg-[#1d1716] border-y border-[#f4ebdd]/10 flex items-center py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <p class="font-hand text-2xl text-[#f2b33d]">Paso a paso sobre la plancha</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">
+                Monta tu burger
+              </h2>
+            </div>
+
+            <ol class="space-y-2.5" aria-label="Capas de la hamburguesa">
+              <li data-builder-step class="p-3 rounded-lg border border-[#e8541e] bg-[#e8541e]/10 text-sm font-medium text-[#f4ebdd] transition-colors">
+                01. Base brioche tostada a la mantequilla
+              </li>
+              <li data-builder-step class="p-3 rounded-lg border border-[#f4ebdd]/10 text-sm font-medium text-[#b7aaa0]/55 transition-colors">
+                02. Primer disco smash de vaca gallega (90 g)
+              </li>
+              <li data-builder-step class="p-3 rounded-lg border border-[#f4ebdd]/10 text-sm font-medium text-[#b7aaa0]/55 transition-colors">
+                03. Cheddar inglés curado fundiéndose
+              </li>
+              <li data-builder-step class="p-3 rounded-lg border border-[#f4ebdd]/10 text-sm font-medium text-[#b7aaa0]/55 transition-colors">
+                04. Segundo smash con bordes de encaje
+              </li>
+              <li data-builder-step class="p-3 rounded-lg border border-[#f4ebdd]/10 text-sm font-medium text-[#b7aaa0]/55 transition-colors">
+                05. Bacon ahumado, lechuga batavia y tomate rosa
+              </li>
+              <li data-builder-step class="p-3 rounded-lg border border-[#f4ebdd]/10 text-sm font-medium text-[#b7aaa0]/55 transition-colors">
+                06. Salsa secreta Take a buey y corona de sésamo
+              </li>
+            </ol>
+
+            <div class="pt-3 flex items-center justify-between gap-4 border-t border-[#f4ebdd]/10">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#b7aaa0]">Doble Smash Malasaña</p>
+                <p id="builder-live-price" class="font-display text-4xl font-extrabold text-[#f2b33d] tabular-nums">
+                  12,50 €
+                </p>
+              </div>
+              <button
+                type="button"
+                id="builder-add-btn"
+                class="touch-target px-6 py-3.5 rounded-xl bg-[#e8541e] text-[#141010] font-display text-xl font-bold uppercase tracking-wide hover:bg-[#f2b33d] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Añadir este burger
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="relative w-full aspect-[4/3] max-h-[520px] rounded-2xl bg-[#141010] border border-[#f4ebdd]/10 overflow-hidden">
+              <div id="builder-canvas-host" class="w-full h-full"></div>
+              <div id="builder-fallback-wrap" class="hidden w-full h-full">
+                <img
+                  src="/src/assets/images/hero_smash_fallback_1795781459262.jpg"
+                  alt="Montaje por capas de Doble Smash Malasaña"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CARTA COMPLETA -->
+      <section id="carta" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+              <p class="font-hand text-2xl text-[#f2b33d]">Recién salido de la plancha</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">
+                La carta completa
+              </h2>
+            </div>
+
+            <div class="w-full md:w-80">
+              <label for="menu-search" class="sr-only">Buscar en la carta</label>
+              <input
+                id="menu-search"
+                type="search"
+                placeholder="Buscar burger, pollo, trufa, patatas..."
+                class="w-full rounded-xl bg-[#1d1716] border border-[#f4ebdd]/15 px-4 py-3 text-[#f4ebdd] placeholder:text-[#b7aaa0]/70"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div id="menu-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Filtrar carta por categoría"></div>
+            <p id="menu-count" class="text-xs font-semibold uppercase tracking-wider text-[#b7aaa0] tabular-nums"></p>
+          </div>
+
+          <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Semantic fallback visible even without JS -->
+            <noscript>
+              <p class="text-sm text-[#b7aaa0]">Activa JavaScript para filtrar y añadir platos al carrito por WhatsApp: Smash Clásica (10,90 €), Doble Smash Malasaña (12,50 €), Trufada &amp; Boletus (13,90 €), Patatas Caseras (3,90 €).</p>
+            </noscript>
+          </div>
+
+          <!-- 14 EU Allergens Legend -->
+          <div class="mt-12 p-5 rounded-xl bg-[#1d1716] border border-[#f4ebdd]/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#f2b33d] mb-2">
+              Guía de los 14 alérgenos (Reglamento UE 1169/2011)
+            </p>
+            <p class="text-xs text-[#b7aaa0] leading-relaxed">
+              <strong>GLU</strong> Gluten · <strong>CRU</strong> Crustáceos · <strong>HUE</strong> Huevos ·
+              <strong>PES</strong> Pescado · <strong>CAC</strong> Cacahuetes · <strong>SOJ</strong> Soja ·
+              <strong>LAC</strong> Lácteos · <strong>FRU</strong> Frutos de cáscara · <strong>API</strong> Apio ·
+              <strong>MOS</strong> Mostaza · <strong>SES</strong> Sésamo · <strong>SUL</strong> Sulfitos ·
+              <strong>ALT</strong> Altramuces · <strong>MOL</strong> Moluscos.
+              Si tienes alergia grave, indícalo en la nota del pedido.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Torn kraft divider -->
+      <div class="h-7 w-full kraft-edge-top" aria-hidden="true"></div>
+
+      <!-- 10. NUESTRA HISTORIA -->
+      <section id="historia" class="py-16 sm:py-24 bg-[#1d1716]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 relative">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#f4ebdd]/12 bg-[#141010]">
+              <img
+                src="/src/assets/images/story_plancha_malasana_1795781460254.jpg"
+                alt="Cocineros preparando smash burgers a la plancha ardiente en Take a buey Malasaña"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+              <!-- Compositor-only transform curtain reveal -->
+              <div
+                id="story-curtain"
+                class="story-curtain absolute inset-0 bg-[#e8541e] pointer-events-none"
+                style="will-change: transform"
+                aria-hidden="true"
+              ></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <p class="font-hand text-2xl text-[#f2b33d]">De una plancha de barrio a templo smash</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd] text-balance">
+                Nuestra historia en Malasaña
+              </h2>
+            </div>
+
+            <p class="text-base text-[#d4c8bc] leading-relaxed">
+              Empezamos en 2020 con una sola plancha de hierro fundido, una prensa de acero hecha a medida y una obsesión: conseguir la reacción de Maillard perfecta sin enmascarar la carne. Picamos a diario aguja y pecho de vaca rubia gallega madurada 45 días.
+            </p>
+            <p class="text-base text-[#d4c8bc] leading-relaxed">
+              Nada de congelados ni salsas industriales. Nuestro brioche llega cada mañana de un obrador de Chamberí, y las patatas agrias se cortan y se fríen dos veces en el local.
+            </p>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[#f4ebdd]/10">
+              <div>
+                <p class="font-display text-3xl sm:text-4xl font-extrabold text-[#f2b33d] tabular-nums" data-counter="142000" data-suffix="+">
+                  142.000+
+                </p>
+                <p class="text-xs text-[#b7aaa0] mt-1">Smash burgers servidas</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl sm:text-4xl font-extrabold text-[#f4ebdd] tabular-nums" data-counter="6" data-suffix=" años">
+                  6 años
+                </p>
+                <p class="text-xs text-[#b7aaa0] mt-1">De chapa en Madrid</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl sm:text-4xl font-extrabold text-[#e8541e] tabular-nums" data-counter="4.9" data-decimals="1" data-suffix=" / 5">
+                  4,9 / 5
+                </p>
+                <p class="text-xs text-[#b7aaa0] mt-1">Valoración media</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. INGREDIENTES Y ORIGEN -->
+      <section id="ingredientes" class="py-16 sm:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="max-w-2xl mb-10">
+            <p class="font-hand text-2xl text-[#f2b33d]">Trazabilidad sin secretos</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">
+              Ingredientes y origen
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="aspect-video rounded-2xl overflow-hidden border border-[#f4ebdd]/12 bg-[#1d1716]">
+                <img
+                  src="/src/assets/images/ingredients_galician_beef_1795781459536.jpg"
+                  alt="Carne de vaca gallega madurada, pan brioche con sésamo y queso cheddar inglés sobre pizarra"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 relative pl-8">
+              <!-- Scroll-drawn SVG vertical line -->
+              <svg
+                class="absolute left-2 top-2 bottom-2 w-4 h-[calc(100%-16px)]"
+                viewBox="0 0 16 320"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  id="origin-svg-path"
+                  d="M 8 0 C 12 80, 4 160, 8 240 C 11 280, 8 300, 8 320"
+                  stroke="#e8541e"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <div class="space-y-8">
+                <div>
+                  <h3 class="font-display text-2xl font-bold uppercase text-[#f2b33d]">01. Vaca Gallega Madurada</h3>
+                  <p class="text-sm text-[#d4c8bc] mt-1 leading-relaxed">
+                    Blend propio de aguja y pecho con un 25% de grasa infiltrada y 45 días de maduración en cámara seca. Aplastada al instante para sellar los jugos.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="font-display text-2xl font-bold uppercase text-[#f4ebdd]">02. Brioche de Obrador Local</h3>
+                  <p class="text-sm text-[#d4c8bc] mt-1 leading-relaxed">
+                    Horneado en Madrid con mantequilla asturiana y masa madre suave. Se tuesta en plancha justo antes de montar para que nunca se empape.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="font-display text-2xl font-bold uppercase text-[#e8541e]">03. Cheddar Inglés Curado</h3>
+                  <p class="text-sm text-[#d4c8bc] mt-1 leading-relaxed">
+                    Cheddar madurado 9 meses en bloque y fundido al vapor directamente sobre la segunda capa de carne. Sabor intenso, cero plásticos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. OPINIONES -->
+      <section id="opiniones" class="py-16 sm:py-20 bg-[#1d1716] border-y border-[#f4ebdd]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="font-hand text-2xl text-[#f2b33d]">Reseñas verificadas del barrio</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">
+                Lo que dice Malasaña
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="reviews-prev"
+                aria-label="Opinión anterior"
+                class="touch-target w-11 h-11 rounded-lg border border-[#f4ebdd]/20 text-[#f4ebdd] hover:border-[#f2b33d] flex items-center justify-center cursor-pointer"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                id="reviews-next"
+                aria-label="Siguiente opinión"
+                class="touch-target w-11 h-11 rounded-lg border border-[#f4ebdd]/20 text-[#f4ebdd] hover:border-[#f2b33d] flex items-center justify-center cursor-pointer"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="reviews-track"
+            class="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
+            tabindex="0"
+            aria-label="Carrusel de opiniones de clientes"
+          ></div>
+        </div>
+      </section>
+
+      <!-- 13. ENCUÉNTRANOS -->
+      <section id="encuentranos" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <p class="font-hand text-2xl text-[#f2b33d]">A dos minutos de Tribunal y Bilbao</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">
+                Encuéntranos en Madrid
+              </h2>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[#1d1716] border border-[#f4ebdd]/12 space-y-3">
+              <p id="madrid-live-status" class="text-base" role="status">Calculando horario en Madrid...</p>
+              <p class="text-sm text-[#d4c8bc]">
+                Calle de Manuela Malasaña, 24 · 28004 Madrid (Malasaña)
+              </p>
+              <div class="space-y-1.5 pt-2 border-t border-[#f4ebdd]/10 text-sm">
+                <div data-schedule-group="mon-thu" class="flex justify-between px-3 py-2 rounded-lg border border-transparent">
+                  <span class="font-medium text-[#f4ebdd]">Lunes a Jueves</span>
+                  <span class="tabular-nums text-[#d4c8bc]">13:00–16:00 y 20:00–23:30</span>
+                </div>
+                <div data-schedule-group="fri-sat" class="flex justify-between px-3 py-2 rounded-lg border border-transparent">
+                  <span class="font-medium text-[#f4ebdd]">Viernes y Sábado</span>
+                  <span class="tabular-nums text-[#d4c8bc]">13:00–00:30</span>
+                </div>
+                <div data-schedule-group="sun" class="flex justify-between px-3 py-2 rounded-lg border border-transparent">
+                  <span class="font-medium text-[#f4ebdd]">Domingo</span>
+                  <span class="tabular-nums text-[#d4c8bc]">13:00–23:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="https://maps.google.com/?q=Calle+de+Manuela+Malasana+24+Madrid"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="touch-target inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#f4ebdd] text-[#141010] font-bold text-sm uppercase tracking-wider hover:bg-[#f2b33d] transition-colors"
+              >
+                Cómo llegar
+              </a>
+              <a
+                href="https://wa.me/34600000000?text=Hola%20Take%20a%20buey%2C%20quiero%20hacer%20un%20pedido"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="touch-target inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#e8541e] text-[#141010] font-bold text-sm uppercase tracking-wider hover:bg-[#f2b33d] transition-colors"
+              >
+                Pedir por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Illustrated Malasaña SVG Map -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-[#1d1716] border border-[#f4ebdd]/12 p-4 sm:p-6">
+              <svg
+                viewBox="0 0 600 400"
+                class="w-full h-auto rounded-xl bg-[#141010]"
+                role="img"
+                aria-label="Mapa ilustrado de Take a buey en Calle de Manuela Malasaña 24, Madrid"
+              >
+                <!-- City grid streets -->
+                <g stroke="#2c2320" stroke-width="10" stroke-linecap="round">
+                  <line x1="0" y1="90" x2="600" y2="90" />
+                  <line x1="0" y1="205" x2="600" y2="205" />
+                  <line x1="0" y1="315" x2="600" y2="315" />
+                  <line x1="140" y1="0" x2="140" y2="400" />
+                  <line x1="330" y1="0" x2="330" y2="400" />
+                  <line x1="485" y1="0" x2="485" y2="400" />
+                </g>
+
+                <!-- Street labels -->
+                <text x="20" y="82" fill="#8b7d72" font-size="11" font-family="sans-serif">C/ de Carranza</text>
+                <text x="20" y="197" fill="#f2b33d" font-size="12" font-weight="700" font-family="sans-serif">C/ de Manuela Malasaña</text>
+                <text x="342" y="45" fill="#8b7d72" font-size="11" font-family="sans-serif">C/ de Fuencarral</text>
+                <text x="150" y="370" fill="#8b7d72" font-size="11" font-family="sans-serif">C/ de San Bernardo</text>
+
+                <!-- Metro stations -->
+                <g transform="translate(140, 90)">
+                  <circle r="11" fill="#1d1716" stroke="#f4ebdd" stroke-width="2" />
+                  <text y="4" text-anchor="middle" fill="#f4ebdd" font-size="9" font-weight="700">M</text>
+                  <text x="16" y="4" fill="#d4c8bc" font-size="11">San Bernardo</text>
+                </g>
+                <g transform="translate(485, 90)">
+                  <circle r="11" fill="#1d1716" stroke="#f4ebdd" stroke-width="2" />
+                  <text y="4" text-anchor="middle" fill="#f4ebdd" font-size="9" font-weight="700">M</text>
+                  <text x="-16" y="4" text-anchor="end" fill="#d4c8bc" font-size="11">Bilbao</text>
+                </g>
+                <g transform="translate(485, 315)">
+                  <circle r="11" fill="#1d1716" stroke="#f4ebdd" stroke-width="2" />
+                  <text y="4" text-anchor="middle" fill="#f4ebdd" font-size="9" font-weight="700">M</text>
+                  <text x="-16" y="4" text-anchor="end" fill="#d4c8bc" font-size="11">Tribunal</text>
+                </g>
+
+                <!-- Animated walking route from Metro Tribunal -->
+                <path
+                  d="M 485 315 L 485 205 L 270 205"
+                  fill="none"
+                  stroke="#e8541e"
+                  stroke-width="3.5"
+                  stroke-dasharray="8 6"
+                >
+                  <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.8s" repeatCount="indefinite" />
+                </path>
+
+                <!-- Take a buey Pin -->
+                <g transform="translate(270, 205)">
+                  <circle r="24" fill="#e8541e" opacity="0.22" />
+                  <circle r="13" fill="#e8541e" stroke="#f4ebdd" stroke-width="3" />
+                  <rect x="-64" y="-48" width="128" height="28" rx="6" fill="#141010" stroke="#f2b33d" stroke-width="1.5" />
+                  <text y="-30" text-anchor="middle" fill="#f4ebdd" font-size="11" font-weight="800" font-family="sans-serif">TAKE A BUEY · Nº 24</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. NEWSLETTER CLUB DEL BUEY -->
+      <section class="py-16 bg-[#f4ebdd] text-[#141010] relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+          <p class="font-hand text-3xl text-[#c92a2a]">Solo para los fieles de la plancha</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight">
+            Únete al Club del Buey
+          </h2>
+          <p class="text-sm sm:text-base text-[#141010]/80 max-w-xl mx-auto">
+            Recibe cada mes nuestra burger edición limitada antes de que salga a carta y un código para patatas caseras en tu próximo pedido.
+          </p>
+
+          <form id="club-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto pt-2" novalidate>
+            <label for="club-email" class="sr-only">Tu correo electrónico</label>
+            <input
+              id="club-email"
+              type="email"
+              required
+              placeholder="tu@correo.es"
+              class="flex-1 rounded-xl bg-white border border-[#141010]/20 px-4 py-3 text-[#141010] placeholder:text-[#141010]/50"
+            />
+            <button
+              type="submit"
+              class="touch-target px-6 py-3 rounded-xl bg-[#141010] text-[#f4ebdd] font-display text-xl font-bold uppercase tracking-wide hover:bg-[#e8541e] hover:text-[#141010] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Apuntarme
+            </button>
+          </form>
+          <p id="club-feedback" class="text-sm min-h-5" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 15. FOOTER -->
+    <footer class="bg-[#141010] border-t border-[#f4ebdd]/10 py-12 pb-24 sm:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <p class="font-display text-3xl font-extrabold uppercase tracking-tight text-[#f4ebdd]">TAKE A BUEY</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#f2b33d] font-semibold">Hamburguesería · Malasaña, Madrid</p>
+          <p class="text-xs text-[#b7aaa0] mt-2">C/ de Manuela Malasaña, 24 · Tel. +34 600 000 000</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm text-[#d4c8bc]">
+          <a href="#carta" class="hover:text-[#f2b33d]">Carta</a>
+          <a href="#monta-burger" class="hover:text-[#f2b33d]">Monta tu burger</a>
+          <a href="#encuentranos" class="hover:text-[#f2b33d]">Horario</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#f2b33d]">Instagram</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#f2b33d]">TikTok</a>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-[#f4ebdd]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#b7aaa0]">
+        <p>© 2026 Take a buey - Hamburguesería. Todos los derechos reservados.</p>
+        <p>Sitio demo de portafolio · datos ficticios</p>
+      </div>
+    </footer>
+
+    <!-- Floating desktop Cart pill (shown when items > 0) -->
+    <button
+      type="button"
+      id="floating-cart-btn"
+      class="hidden fixed bottom-6 right-6 z-30 items-center gap-3 px-5 py-3.5 rounded-xl bg-[#e8541e] text-[#141010] font-bold shadow-2xl hover:bg-[#f2b33d] transition-colors cursor-pointer"
+    >
+      <span class="text-sm uppercase tracking-wider">Ver pedido (<span data-cart-count>0</span>)</span>
+      <span class="font-display text-xl tabular-nums" data-cart-total>0,00 €</span>
+    </button>
+
+    <!-- Mobile Sticky Bar (<= 52px high so total sticky UI stays <= 15% of 844px mobile viewport) -->
+    <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 h-13 bg-[#1d1716] border-t border-[#f4ebdd]/15 px-3 flex items-center justify-between gap-2">
+      <a
+        href="https://wa.me/34600000000?text=Hola%20Take%20a%20buey%2C%20quiero%20hacer%20un%20pedido"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-1 h-10 rounded-lg bg-[#25D366] text-[#141010] font-bold text-xs uppercase tracking-wider flex items-center justify-center"
+      >
+        WhatsApp directo
+      </a>
+      <button
+        type="button"
+        id="mobile-cart-btn"
+        class="flex-1 h-10 rounded-lg bg-[#e8541e] text-[#141010] font-bold text-xs uppercase tracking-wider flex items-center justify-center tabular-nums cursor-pointer"
+      >
+        Pedido (<span data-cart-count>0</span>) · <span data-cart-total>0,00 €</span>
+      </button>
+    </div>
+
+    <!-- Toast notification -->
+    <div
+      id="buey-toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-[#f2b33d] text-[#141010] font-bold text-sm shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-200 whitespace-nowrap"
+    ></div>
+
+    <!-- Product Customization Dialog -->
+    <dialog id="customize-dialog" class="buey-dialog sheet-mobile" aria-label="Personalizar producto">
+      <div id="customize-dialog-body"></div>
+    </dialog>
+
+    <!-- Cart & WhatsApp Checkout Dialog -->
+    <dialog id="cart-dialog" class="buey-dialog sheet-mobile" aria-label="Tu pedido y envío por WhatsApp">
+      <div id="cart-dialog-body"></div>
+    </dialog>
+
+    <!-- Mobile Navigation Dialog -->
+    <dialog id="mobile-menu-dialog" class="buey-dialog" aria-label="Menú móvil">
+      <div class="p-5 flex items-center justify-between border-b border-[#f4ebdd]/10">
+        <span class="font-display text-2xl font-extrabold uppercase">TAKE A BUEY</span>
+        <button type="button" id="mobile-menu-close" aria-label="Cerrar menú" class="touch-target flex items-center justify-center rounded-lg border border-[#f4ebdd]/15 cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <nav class="p-5 flex flex-col gap-3 text-lg font-display uppercase tracking-wide">
+        <a href="#carta" class="py-2 border-b border-[#f4ebdd]/10">Carta completa</a>
+        <a href="#monta-burger" class="py-2 border-b border-[#f4ebdd]/10">Monta tu burger</a>
+        <a href="#historia" class="py-2 border-b border-[#f4ebdd]/10">Nuestra historia</a>
+        <a href="#opiniones" class="py-2 border-b border-[#f4ebdd]/10">Opiniones</a>
+        <a href="#encuentranos" class="py-2">Encuéntranos</a>
+      </nav>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
